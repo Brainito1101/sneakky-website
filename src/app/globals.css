@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sky-blue: #6EC5E3;
+  --font-inter: "Inter", sans-serif;
+}
+
+:root {
+  --sky-blue: #6EC5E3;
+  --black: #000000;
+  --white: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #6EC5E3;
+  color: #000;
+}
+
+/* ── Button fill animation ────────────────────────────────────────── */
+
+/* Shared base: overflow clip + pseudo-element ripple */
+.btn-fill {
+  position: relative;
+  overflow: hidden;
+  transition: color 0.3s 0.08s ease-out;
+  z-index: 0;
+}
+
+.btn-fill::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -3em;
+  right: 0; bottom: 0;
+  margin: auto;
+  display: block;
+  border-radius: 50%;
+  width: 20em;
+  height: 20em;
+  transition: box-shadow 0.5s ease-out;
+  z-index: -1;
+}
+
+/* Primary: sky-blue border, sky-blue fill → text turns black */
+.btn-fill-primary {
+  border: 1.5px solid #6EC5E3;
+  color: #6EC5E3;
+  background: transparent;
+}
+.btn-fill-primary:hover {
+  color: #000;
+  border-color: #6EC5E3;
+}
+.btn-fill-primary::before {
+  box-shadow: none;
+}
+.btn-fill-primary:hover::before {
+  box-shadow: inset 0 0 0 12em #6EC5E3;
+}
+
+/* Secondary: white border, white fill → text turns black */
+.btn-fill-secondary {
+  border: 1.5px solid #ffffff;
+  color: #ffffff;
+  background: transparent;
+}
+.btn-fill-secondary:hover {
+  color: #000;
+  border-color: #ffffff;
+}
+.btn-fill-secondary:hover::before {
+  box-shadow: inset 0 0 0 12em #ffffff;
+}
+
+/* Dark: black border on light bg, black fill → text turns white */
+.btn-fill-dark {
+  border: 1.5px solid #000000;
+  color: #000000;
+  background: transparent;
+}
+.btn-fill-dark:hover {
+  color: #ffffff;
+  border-color: #000000;
+}
+.btn-fill-dark:hover::before {
+  box-shadow: inset 0 0 0 12em #000000;
+}
+
+/* Ghost: dim white border → fills white → text turns black (for dark bg secondary buttons) */
+.btn-fill-ghost {
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.8);
+  background: transparent;
+}
+.btn-fill-ghost:hover {
+  color: #000;
+  border-color: #ffffff;
+}
+.btn-fill-ghost:hover::before {
+  box-shadow: inset 0 0 0 12em #ffffff;
+}
+
+/* ── Lenis smooth scroll ────────────────────────────────────────────── */
+/* Lenis smooth scroll */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
